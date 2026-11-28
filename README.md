@@ -10,13 +10,20 @@
 <p align="center"><b>A stand-alone adapter between a SpaceWire link and a host MCU on SPI, with 32 MB of SDRAM buffering in a Lattice MachXO2.</b></p>
 
 <p align="center">
-  <img alt="rev 3" src="https://img.shields.io/badge/release-rev%203-1f6feb">
+  <img alt="rev 4" src="https://img.shields.io/badge/release-rev%204-1f6feb">
   <img alt="KiCad 10" src="https://img.shields.io/badge/KiCad-10-314cb6">
   <img alt="CERN-OHL-P-2.0" src="https://img.shields.io/badge/licence-CERN--OHL--P--2.0-2ea44f">
   <img alt="4 layers" src="https://img.shields.io/badge/layers-4-555">
 </p>
 
-<p align="center"><img src="images/renders/hero_iso_1200.webp" alt="render" width="820"></p>
+<p align="center">
+  <a href="images/renders/hero_iso.png"><img src="images/renders/hero_iso_1200.webp" alt="SpaceWire to SPI bridge with SDRAM FIFO: 3D render of the board, isometric view" width="820"></a>
+</p>
+
+<p align="center">
+  <a href="images/renders/top.png"><img src="images/renders/top_1200.webp" alt="SpaceWire to SPI bridge with SDRAM FIFO: 3D render of the board, top side" width="400"></a>
+  <a href="images/renders/bottom.png"><img src="images/renders/bottom_1200.webp" alt="SpaceWire to SPI bridge with SDRAM FIFO: 3D render of the board, bottom side" width="400"></a>
+</p>
 
 ## About
 
@@ -40,7 +47,7 @@ Revision 2 places a dedicated 100 nF decoupling capacitor on the bottom side rig
 | Board | 78.0 x 66.0 mm, 4 copper layers, 1.6 mm |
 | Finish | ENIG |
 | Parts | 102 |
-| Release | rev 3, 2026-11-27 |
+| Release | rev 4, 2026-11-28 |
 | SpaceWire | 1 port, 100 Mbit/s, LVDS 100 ohm |
 | Host interface | SPI slave, mode 0, up to 80 MHz, IRQ |
 | Buffer | 32 MB SDRAM, 16 bit, 100 MHz |
@@ -56,9 +63,9 @@ Predictions from the design data, not measurements.
 
 ## Renders
 
-| Top | Bottom | Low |
-|---|---|---|
-| <img src="images/renders/top_1200.webp" width="300"> | <img src="images/renders/bottom_1200.webp" width="300"> | <img src="images/renders/low_1200.webp" width="300"> |
+<p align="center"><img src="images/renders/low_1200.webp" alt="SpaceWire to SPI bridge with SDRAM FIFO: 3D render of the board, low-angle view" width="600"></p>
+
+Full resolution: [isometric view](images/renders/hero_iso.png), [top side](images/renders/top.png), [bottom side](images/renders/bottom.png), [low-angle view](images/renders/low.png).
 
 ## Files
 
