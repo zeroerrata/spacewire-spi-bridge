@@ -89,6 +89,10 @@ Full resolution: [isometric view](images/renders/hero_iso.png), [top side](image
 2. For assembly, use `fabrication/bom_jlcpcb.csv` and `fabrication/cpl_jlcpcb.csv` (JLCPCB format) or the KiCad-format `bom.csv` / `pos.csv`.
 3. Check part stock and the footprints against the current data sheets before you order.
 
+## Changes from rev 3
+
+- Assembly data only: the JLCPCB placement file turns the status LEDs D5 (red), D6 and D7 (yellow) by 0 degrees instead of 180. The LCSC footprints of these LEDs number the anode as pin 1, so the rev 2 and rev 3 files would have had JLCPCB place them reversed (on a board built from them, turn the LEDs by hand). Copper, parts and BOM are identical to rev 3.
+
 ## Known issues
 
 Found by the design review of this release; boards built from these files carry them:
