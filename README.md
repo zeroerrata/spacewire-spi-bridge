@@ -10,7 +10,7 @@
 <p align="center"><b>A stand-alone adapter between a SpaceWire link and a host MCU on SPI, with 32 MB of SDRAM buffering in a Lattice MachXO2.</b></p>
 
 <p align="center">
-  <img alt="rev 4" src="https://img.shields.io/badge/release-rev%204-1f6feb">
+  <img alt="rev 5" src="https://img.shields.io/badge/release-rev%205-1f6feb">
   <img alt="KiCad 10" src="https://img.shields.io/badge/KiCad-10-314cb6">
   <img alt="CERN-OHL-P-2.0" src="https://img.shields.io/badge/licence-CERN--OHL--P--2.0-2ea44f">
   <img alt="4 layers" src="https://img.shields.io/badge/layers-4-555">
@@ -46,8 +46,8 @@ Revision 2 places a dedicated 100 nF decoupling capacitor on the bottom side rig
 |---|---|
 | Board | 78.0 x 66.0 mm, 4 copper layers, 1.6 mm |
 | Finish | ENIG |
-| Parts | 102 |
-| Release | rev 4, 2026-11-28 |
+| Parts | 118 |
+| Release | rev 5, 2026-12-01 |
 | SpaceWire | 1 port, 100 Mbit/s, LVDS 100 ohm |
 | Host interface | SPI slave, mode 0, up to 80 MHz, IRQ |
 | Buffer | 32 MB SDRAM, 16 bit, 100 MHz |
@@ -75,7 +75,7 @@ Full resolution: [isometric view](images/renders/hero_iso.png), [top side](image
 | [`docs/`](docs) | [schematic.pdf](docs/schematic.pdf), [board_layers.pdf](docs/board_layers.pdf) |
 | [`fabrication/`](fabrication) | Gerber and drill files (zip), bill of materials, pick-and-place |
 | [`images/`](images) | renders and copper layer pictures |
-| [`analysis/`](analysis) | simulation and analysis results: bringup, dfm, eye, retpath, thermal |
+| [`analysis/`](analysis) | simulation and analysis results: bringup, dfm, eye, hotplug, retpath, thermal |
 
 ## Verification
 
@@ -89,9 +89,11 @@ Full resolution: [isometric view](images/renders/hero_iso.png), [top side](image
 2. For assembly, use `fabrication/bom_jlcpcb.csv` and `fabrication/cpl_jlcpcb.csv` (JLCPCB format) or the KiCad-format `bom.csv` / `pos.csv`.
 3. Check part stock and the footprints against the current data sheets before you order.
 
-## Changes from rev 3
+## Changes from rev 4
 
-- Assembly data only: the JLCPCB placement file turns the status LEDs D5 (red), D6 and D7 (yellow) by 0 degrees instead of 180. The LCSC footprints of these LEDs number the anode as pin 1, so the rev 2 and rev 3 files would have had JLCPCB place them reversed (on a board built from them, turn the LEDs by hand). Copper, parts and BOM are identical to rev 3.
+- USB input protection: a TI TPS259474L eFuse between the input filter and the 3.3 V buck soft-starts the input in about 10 ms, switches off above 5.7 V and trips at about 1 A. The buck now starts on the eFuse's power-good signal. The plug-in overshoot that could exceed the TLV62569's 6 V absolute maximum is gone, and the inrush drops from about 130 uC to about 18 uC (USB limit 50 uC).
+- C1 is 1 uF ahead of the eFuse, a new 10 uF 25 V capacitor sits at the buck input; three fiducials on the bottom side for the new fine-pitch part.
+- ZeroErrata logo on both sides, plus copper logos etched into the ground pours away from the SDRAM, LVDS and 50-ohm nets.
 
 ## Known issues
 
@@ -100,6 +102,8 @@ Found by the design review of this release; boards built from these files carry 
 - Rev 3 orders the SpaceWire micro-D by the maker's correct code (Glenair MWDM2L-9S-6E5-18B); rev 1-2 BOMs carry a mixed code that cannot be ordered.
 - Reflow balance: from rev 3 the small ground pads connect through thermal reliefs; use a profile with a 60-90 s soak at 150-180 C and inspect the small parts.
 - SDRAM (rev 3): the Alliance part needs tRCD / tRP of at least 18 ns (2 cycles at 100 MHz) and its power-up sequence in the FPGA design; the Winbond -6 grade of earlier revisions is not recommended for new designs.
+- After a short the eFuse latches off (latching variant): unplug and re-plug USB to restart.
+- Bring-up: check the eFuse start-up and a +3.3 V load step (50 mA to 0.6 A) on the first board; the output capacitance of the buck is above the maker's checked range (low risk, peak-current-mode part).
 
 ## Notes
 

@@ -1046,13 +1046,13 @@
     ]
   ],
   "text_variables": {
-    "GIT_HASH": "b5471bf",
+    "GIT_HASH": "4f1f428",
     "LICENSE": "CERN-OHL-P-2.0",
-    "RELEASE_DATE": "2026-11-28",
-    "RELEASE_TAG": "rev 4",
-    "REVISION": "4",
+    "RELEASE_DATE": "2026-12-01",
+    "RELEASE_TAG": "rev 5",
+    "REVISION": "5",
     "URL": "https://zeroerrata.eu",
-    "ISSUE_DATE": "2026-11-28",
+    "ISSUE_DATE": "2026-12-01",
     "BUILD_ID": ""
   },
   "tuning_profiles": {

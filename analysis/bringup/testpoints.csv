@@ -1,7 +1,8 @@
 net,class,target,kind,side,x_mm,y_mm,size_mm
 +3V3,power / ground,J2.1,through-hole pad,F,147.5,59.5,1.7
-+5V,power / ground,U2.1,component pad,F,151.062,102.25,0.6
++5V,power / ground,U2.4,component pad,F,153.337,104.15,0.6
 /PMOD_VCC,power / ground,J3.11,through-hole pad,F,143.7,54.04,1.7
+/VBUS_F,power / ground,FB1.2,component pad,F,157.013,104.45,0.425
 GND,power / ground,J5.1,through-hole pad,F,119.3,107.0,1.7
 VBUS,power / ground,D1.1,component pad,F,160.55,104.45,0.7
 /CLK25,critical,U1.3,component pad,F,124.338,73.25,0.3
@@ -14,7 +15,7 @@ VBUS,power / ground,D1.1,component pad,F,160.55,104.45,0.7
 /SD_CLK_F,critical,U1.65,component pad,F,140.25,91.662,0.3
 /SPI_SCK,critical,J3.7,through-hole pad,F,138.62,54.04,1.7
 /SPW_EN,critical,U4.16,component pad,F,129.725,95.538,0.4
-/CHASSIS,signal,H2.1,through-hole pad,F,174.0,54.0,6.4
+/CHASSIS,signal,H4.1,through-hole pad,F,174.0,112.0,6.4
 /DBG0,signal,J6.1,through-hole pad,F,103.5,91.0,1.7
 /DBG1,signal,J6.2,through-hole pad,F,106.04,91.0,1.7
 /DBG2,signal,J6.3,through-hole pad,F,103.5,93.54,1.7
@@ -102,6 +103,12 @@ Net-(J1-CC2),signal,J1.B5,component pad,F,164.75,107.755,0.3
 Net-(J3-Pin_2),signal,J3.2,through-hole pad,F,131.0,51.5,1.7
 Net-(J3-Pin_4),signal,J3.4,through-hole pad,F,133.54,51.5,1.7
 Net-(J3-Pin_6),signal,J3.6,through-hole pad,F,136.08,51.5,1.7
+Net-(U2-EN),signal,U2.1,component pad,F,151.062,102.25,0.6
 Net-(U2-FB),signal,U2.5,component pad,F,153.337,102.25,0.6
 Net-(U2-SW),signal,U2.3,component pad,F,151.062,104.15,0.6
+Net-(U5-DVDT),signal,C44.1,component pad,B,155.5,102.78,0.26
+Net-(U5-EN_UVLO),signal,R29.2,component pad,B,158.9,106.57,0.255
+Net-(U5-ILM),signal,R28.1,component pad,B,156.8,102.81,0.255
+Net-(U5-OVLO),signal,R31.1,component pad,B,156.64,108.84,0.255
+Net-(U5-PGTH),signal,R33.2,component pad,B,152.2,106.11,0.255
 Net-(X1-OUT),signal,R20.1,component pad,F,121.29,73.25,0.255
